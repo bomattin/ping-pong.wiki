@@ -1,0 +1,43 @@
+This RFC contains a recommendation for a reusable standardized data format for game and client updates.
+
+## Why
+In order to increase modularity of a game's code, including separation of client and server programs, a standard protocol for communication must be used. While on the transport layer, TCP provides us with reliability, all existing application-layer protocols incur too much overhead and not enough utility for our needs, which follow:
+
+The proposed protocol must be:
+
+* **Lightweight**: We will let the transport layer do the heavy lifting.
+* **Efficient**: Small packet size, in pure bytes for ease of server and client-side processing.
+
+Non-goals are:
+* **Resilient**: A lost or malformed packet will be handled by the server, and is not breaking.
+
+## What
+The proposed Generic Game Server Messaging Protocol (or GGMP) defines an application-layer protocol which sits atop TCP. The GGMP defines _messages_ of 8 bytes in length designed to communicate changes in game state between server and client. A message contains information about Actors, Actions, and Conditions of those Actions. These items are known as Message Components
+
+|Byte Range|Component|Description|Accepted Values|
+|---|---|---|---|
+|7|Header|A simple flag indicating a GGMP message|0xFF|
+|6|Actor ID|Identifier used for actor.|0x00 - 0xFF|
+|5|Action ID|Identifier used for action|0x00 - 0xFF|
+|4|Action Condition 1| Essentially an optional parameter for an action|0x00 - 0xFF|
+|3|Action Condition 2| .. |0x00 - 0xFF|
+|2-0|Not used|Reserved for future use|0x00|
+
+An example message looks like the following:
+
+`0xFF010AB23F000000`
+
+In a hypothetical first person shooter game implementing GGMP, this would be interpreted as follows:
+
+* BEGIN GGMP MESSAGE
+* Actor 01 (Player 1)
+* Takes Action 0A (Picks up weapon)
+* Under Condition B2 (an AK-47)
+* Under Condition 3F (From location defined by 3F)
+* END GGMP MESSAGE
+
+Note that any item in parentheses is implementation specific. GGMP only defines Message Components and their size and location. Their use is left to the implementor. However, this RFC does make the following suggestions about implementations of GGMP:
+
+* Implementors requiring only one Condition on an Action should use Condition 1, not Condition 2
+* Implementors requiring additional Conditions or data should not extend the GGMP by using bytes 0-2. Instead, such an implementation should denote a range of Actions as requiring a second message, and program their servers and clients accordingly.
+* Actor 00 should always refer to the game server (or otherwise the keeper of the game state). 
