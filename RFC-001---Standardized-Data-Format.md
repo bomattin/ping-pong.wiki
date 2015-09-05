@@ -12,7 +12,7 @@ Non-goals are:
 * **Resilient**: A lost or malformed packet will be handled by the server, and is not breaking.
 
 ## What
-The proposed Generic Game Server Messaging Protocol (or GGMP) defines an application-layer protocol which sits atop TCP. The GGMP defines _messages_ of 8 bytes in length designed to communicate changes in game state between server and client. A message contains information about Actors, Actions, and Conditions of those Actions. These items are known as Message Components
+The proposed Generic Game Server Messaging Protocol (or GGMP) defines an application-layer protocol which sits atop TCP. The GGMP defines _Messages_ of 8 bytes in length designed to communicate changes in game state between server and client. A message contains information about Actors, Actions, and Conditions of those Actions. These items are known as Message Components.
 
 |Byte Range|Component|Description|Accepted Values|
 |---|---|---|---|
@@ -41,3 +41,4 @@ Note that any item in parentheses is implementation specific. GGMP only defines 
 * Implementors requiring only one Condition on an Action should use Condition 1, not Condition 2
 * Implementors requiring additional Conditions or data should not extend the GGMP by using bytes 0-2. Instead, such an implementation should denote a range of Actions as requiring a second message, and program their servers and clients accordingly.
 * Actor 00 should always refer to the game server (or otherwise the keeper of the game state). 
+* GGMP should be used for game state-related events only. For other game-related networking needs, such as the transfer of game assets, another protocol should be used.
