@@ -42,3 +42,6 @@ Note that any item in parentheses is implementation specific. GGMP only defines 
 * Implementors requiring additional Conditions or data should not extend the GGMP by using bytes 0-2. Instead, such an implementation should denote a range of Actions as requiring a second message, and program their servers and clients accordingly.
 * Actor 00 should always refer to the game server (or otherwise the keeper of the game state). 
 * GGMP should be used for game state-related events only. For other game-related networking needs, such as the transfer of game assets, another protocol should be used.
+
+## Comments
+1. **Cameron Clausen** - 6 September 2015 - "TCP is a lot slower than UDP. UDP is kinda the default for gaming stuff. Your nongoal should probably be a goal. Esp if you use UDP. You're essentially saying you're fine if the protocol breaks because someone glitches their internet to not send out-of-ammo messages. 8 bytes seems like a lot now (and may be for the scope of your current game) but extensibility or the ability to designate extra payload would be helpful."
