@@ -1,18 +1,19 @@
 This RFC contains a recommendation for a reusable standardized data format for game and client updates.
 
 ## Why
-In order to increase modularity of a game's code, including separation of client and server programs, a standard protocol for communication must be used. While on the transport layer, TCP provides us with reliability, all existing application-layer protocols incur too much overhead and not enough utility for our needs, which follow:
+In order to increase modularity of a game's code, including separation of client and server programs, a standard protocol for communication must be used. Existing application-layer protocols incur too much overhead and not enough utility for our needs, which follow:
 
 The proposed protocol must be:
 
 * **Lightweight**: We will let the transport layer do the heavy lifting.
 * **Efficient**: Small packet size, in pure bytes for ease of server and client-side processing.
-
-Non-goals are:
 * **Resilient**: A lost or malformed packet will be handled by the server, and is not breaking.
 
+Non-goals are:
+* **Data integrity**: Following a common design pattern among games, dropped packets are not game breaking. 
+
 ## What
-The proposed Generic Game Server Messaging Protocol (or GGMP) defines an application-layer protocol which sits atop TCP. The GGMP defines _Messages_ of 8 bytes in length designed to communicate changes in game state between server and client. A message contains information about Actors, Actions, and Conditions of those Actions. These items are known as Message Components.
+The proposed Generic Game Server Messaging Protocol (or GGMP) defines an application-layer protocol which sits atop TCP, UDP, or rUDP. The GGMP defines _Messages_ of 8 bytes in length designed to communicate changes in game state between server and client. A message contains information about Actors, Actions, and Conditions of those Actions. These items are known as Message Components.
 
 |Byte Range|Component|Description|Accepted Values|
 |---|---|---|---|
