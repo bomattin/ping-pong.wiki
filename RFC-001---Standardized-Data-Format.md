@@ -61,9 +61,11 @@ Additionally, this RFC makes the following suggestions about implementations of 
 ## Message Component Details
 
 ### Header
+**REQUIRED**
 The Header MUST be set to 0xFF
 
 ### Client ID
+**REQUIRED**
 The Client ID MUST correspond to exactly one (1) connected game client. The protocol specification makes no suggestion as to how this assignment should be implemented. However, a game client SHOULD NOT send GGMP messages until it has been assigned and received a Client ID. 
 
 ### Message ID
