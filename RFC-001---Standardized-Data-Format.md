@@ -1,9 +1,14 @@
 This RFC contains a recommendation for a reusable standardized data format for game and client updates.
 
-## Why
-In order to increase modularity of a game's code, including separation of client and server programs, a standard protocol for communication must be used. Existing application-layer protocols incur too much overhead and not enough utility for our needs, which follow:
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL
+      NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED",  "MAY", and
+      "OPTIONAL" in this document are to be interpreted as described in
+      [RFC 2119](https://www.ietf.org/rfc/rfc2119.txt).
 
-The proposed protocol must be:
+## Why
+In order to increase modularity of a game's code, including separation of client and server programs, a standard protocol for communication is necessary. Existing application-layer protocols incur too much overhead and not enough utility for our needs, which follow:
+
+Goals for the proposed protocol are:
 
 * **Lightweight**: We will let the transport layer do the heavy lifting.
 * **Efficient**: Small packet size, in pure bytes for ease of server and client-side processing.
@@ -42,15 +47,15 @@ Note that any item in parentheses is implementation specific. GGMP only defines 
 
 However, this RFC does mandate the following requirements for GGMP:
 
-* The game server is always known as Client ID 0x00. In peer-to-peer implementations, the peer hosting the game server should be considered Client ID 0x00.
+* The game server MUST be known as Client ID 0x00. In peer-to-peer implementations, the peer hosting the game server MUST be known as Client ID 0x00.
 * If an implementation makes use of Message IDs, the combination of Message ID and Client ID MUST be unique across every message sent by that client. _(What should happen in case of overflow?)_
 
 Additionally, this RFC makes the following suggestions about implementations of GGMP:
 
-* Implementors requiring only one Condition on an Action should use Condition 1, not Condition 2
-* Implementors requiring additional Conditions or data should not extend the GGMP by using bytes 0-2. Instead, such an implementation should denote a range of Actions as requiring a second message, and program their servers and clients accordingly.
-* Actor 00 should always refer to the game server (or otherwise the keeper of the game state). 
-* GGMP should be used for game state-related events only. For other game-related networking needs, such as the transfer of game assets, another protocol should be used.
+* Implementors requiring only one Condition on an Action SHOULD use Condition 1, not Condition 2
+* Implementors requiring additional Conditions or data SHOULD denote a range of Actions as requiring a second message, and program their servers and clients accordingly.
+* Actor 00 SHOULD refer to the game server (or otherwise the keeper of the game state). 
+* GGMP SHOULD be used for game state-related events only. For other game-related networking needs, such as the transfer of game assets, another protocol should be used.
 
 ## Comments
 1. **Cameron Clausen** - 6 September 2015 - "TCP is a lot slower than UDP. UDP is kinda the default for gaming stuff. Your nongoal should probably be a goal. Esp if you use UDP. You're essentially saying you're fine if the protocol breaks because someone glitches their internet to not send out-of-ammo messages. 8 bytes seems like a lot now (and may be for the scope of your current game) but extensibility or the ability to designate extra payload would be helpful."
