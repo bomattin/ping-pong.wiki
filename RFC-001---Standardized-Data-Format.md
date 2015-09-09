@@ -46,3 +46,5 @@ Note that any item in parentheses is implementation specific. GGMP only defines 
 
 ## Comments
 1. **Cameron Clausen** - 6 September 2015 - "TCP is a lot slower than UDP. UDP is kinda the default for gaming stuff. Your nongoal should probably be a goal. Esp if you use UDP. You're essentially saying you're fine if the protocol breaks because someone glitches their internet to not send out-of-ammo messages. 8 bytes seems like a lot now (and may be for the scope of your current game) but extensibility or the ability to designate extra payload would be helpful."
+
+2. **Bret Mattingly** - 9 September 2015 - "A client ID and message ID component could further extend the usability of the protocol."
