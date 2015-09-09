@@ -13,31 +13,39 @@ Non-goals are:
 * **Data integrity**: Following a common design pattern among games, dropped packets are not game breaking. 
 
 ## What
-The proposed Generic Game Server Messaging Protocol (or GGMP) defines an application-layer protocol which sits atop TCP, UDP, or rUDP. The GGMP defines _Messages_ of 8 bytes in length designed to communicate changes in game state between server and client. A message contains information about Actors, Actions, and Conditions of those Actions. These items are known as Message Components.
+The proposed Generic Game Server Messaging Protocol (or GGMP) defines an application-layer protocol which sits atop TCP, UDP, or rUDP. The GGMP defines _Messages_ of 10 bytes in length designed to communicate changes in game state between server and client. A message contains information about Actors, Actions, and Conditions of those Actions. These items are known as Message Components.
 
-|Byte Range|Component|Description|Accepted Values|
-|---|---|---|---|
-|7|Header|A simple flag indicating a GGMP message|0xFF|
-|6|Actor ID|Identifier used for actor.|0x00 - 0xFF|
-|5|Action ID|Identifier used for action|0x00 - 0xFF|
-|4|Action Condition 1| Essentially an optional parameter for an action|0x00 - 0xFF|
-|3|Action Condition 2| .. |0x00 - 0xFF|
-|2-0|Not used|Reserved for future use|0x00|
+|Byte Range|Component|Description|Accepted Values|Mandatory|
+|---|---|---|---|---|
+|9|Header|A simple flag indicating a GGMP message|0xFF|✓ (Yes)|
+|8|Client ID|Identifier used for game client sending message|0x00 - 0x0F|✓ (Yes)|
+|7-4|Message ID|Identifier used for individual messages from a client| 0x0000 - 0xFFFF|(No)|
+|3|Actor ID|Identifier used for actor.|0x00 - 0xFF|✓ (Yes)|
+|2|Action ID|Identifier used for action|0x00 - 0xFF|✓ (Yes)|
+|1|Action Condition 1| Essentially an optional parameter for an action|0x00 - 0xFF|(No)|
+|0|Action Condition 2| .. |0x00 - 0xFF|No|
 
 An example message looks like the following:
 
-`0xFF010AB23F000000`
+`0xFF010000010F010AB23F`
 
 In a hypothetical first person shooter game implementing GGMP, this would be interpreted as follows:
 
-* BEGIN GGMP MESSAGE
+* BEGIN GGMP MESSAGE ID 0x0000010F FROM CLIENT 01
 * Actor 01 (Player 1)
 * Takes Action 0A (Picks up weapon)
 * Under Condition B2 (an AK-47)
 * Under Condition 3F (From location defined by 3F)
 * END GGMP MESSAGE
 
-Note that any item in parentheses is implementation specific. GGMP only defines Message Components and their size and location. Their use is left to the implementor. However, this RFC does make the following suggestions about implementations of GGMP:
+Note that any item in parentheses is implementation specific. GGMP only defines Message Components and their size and location. Their use is left to the implementor. 
+
+However, this RFC does mandate the following requirements for GGMP:
+
+* The game server is always known as Client ID 0x00. In peer-to-peer implementations, the peer hosting the game server should be considered Client ID 0x00.
+* If an implementation makes use of Message IDs, the combination of Message ID and Client ID MUST be unique across every message sent by that client. _(What should happen in case of overflow?)_
+
+Additionally, this RFC makes the following suggestions about implementations of GGMP:
 
 * Implementors requiring only one Condition on an Action should use Condition 1, not Condition 2
 * Implementors requiring additional Conditions or data should not extend the GGMP by using bytes 0-2. Instead, such an implementation should denote a range of Actions as requiring a second message, and program their servers and clients accordingly.
