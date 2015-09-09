@@ -15,14 +15,14 @@ Non-goals are:
 ## What
 The proposed Generic Game Server Messaging Protocol (or GGMP) defines an application-layer protocol which sits atop TCP, UDP, or rUDP. The GGMP defines _Messages_ of 10 bytes in length designed to communicate changes in game state between server and client. A message contains information about Actors, Actions, and Conditions of those Actions. These items are known as Message Components.
 
-|Byte Range|Component|Description|Accepted Values|Mandatory|
+|Byte Range|Component|Description|Accepted Values|Required|
 |---|---|---|---|---|
-|9|Header|A simple flag indicating a GGMP message|0xFF|✓ (Yes)|
-|8|Client ID|Identifier used for game client sending message|0x00 - 0x0F|✓ (Yes)|
-|7-4|Message ID|Identifier used for individual messages from a client| 0x0000 - 0xFFFF|(No)|
-|3|Actor ID|Identifier used for actor.|0x00 - 0xFF|✓ (Yes)|
-|2|Action ID|Identifier used for action|0x00 - 0xFF|✓ (Yes)|
-|1|Action Condition 1| Essentially an optional parameter for an action|0x00 - 0xFF|(No)|
+|9|Header|A simple flag indicating a GGMP message|0xFF|Yes|
+|8|Client ID|Identifier used for game client sending message|0x00 - 0x0F|Yes|
+|7-4|Message ID|Identifier used for individual messages from a client| 0x0000 - 0xFFFF|No|
+|3|Actor ID|Identifier used for actor.|0x00 - 0xFF|Yes|
+|2|Action ID|Identifier used for action|0x00 - 0xFF|Yes|
+|1|Action Condition 1| Essentially an optional parameter for an action|0x00 - 0xFF|No|
 |0|Action Condition 2| .. |0x00 - 0xFF|No|
 
 An example message looks like the following:
