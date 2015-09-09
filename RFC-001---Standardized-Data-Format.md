@@ -57,6 +57,20 @@ Additionally, this RFC makes the following suggestions about implementations of 
 * Actor 00 SHOULD refer to the game server (or otherwise the keeper of the game state). 
 * GGMP SHOULD be used for game state-related events only. For other game-related networking needs, such as the transfer of game assets, another protocol should be used.
 
+## Message Component Motivations
+
+### Header
+The header allows for a simple way to confirm that a stream of 10 bytes is a valid GGMP Message. Additionally, the header may be extended in the future to allow for differing message types.
+
+### Client ID
+The Client ID provides a mechanism for making GGMP messages as self-contained as possible. Without it, a game server would have to provide its own mapping of client to IP address, a potentially expensive operation.
+
+### Message ID
+This OPTIONAL component allows server and client programmers a wide range of utility. Message IDs can be used to estimate packet loss, ensure correct ordering of actions, and so on.
+
+### Actor, Action, and Conditions  
+These components comprise the core architecture of GGMP. Because many game servers and engines use an event-based design pattern, sending actions (as opposed to something like sending states) appears to be a natural fit for such a design.
+
 ## Comments
 1. **Cameron Clausen** - 6 September 2015 - "TCP is a lot slower than UDP. UDP is kinda the default for gaming stuff. Your nongoal should probably be a goal. Esp if you use UDP. You're essentially saying you're fine if the protocol breaks because someone glitches their internet to not send out-of-ammo messages. 8 bytes seems like a lot now (and may be for the scope of your current game) but extensibility or the ability to designate extra payload would be helpful."
 
