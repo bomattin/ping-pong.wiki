@@ -10,7 +10,8 @@ In order to increase modularity of a game's code, including separation of client
 
 Goals for the proposed protocol are:
 
-* **Lightweight**: We will let the transport layer do the heavy lifting.
+* **Lightweight**: Exactly as much data as needed and no more.
+* **Self-contained**: Transmit as much information about an Action in one Message as possible
 * **Efficient**: Small packet size, in pure bytes for ease of server and client-side processing.
 * **Resilient**: A lost or malformed packet will be handled by the server, and is not breaking.
 
@@ -20,7 +21,7 @@ Non-goals are:
 ## What
 The proposed Generic Game Server Messaging Protocol (or GGMP) defines an application-layer protocol which sits atop TCP, UDP, or rUDP. The GGMP defines _Messages_ of 10 bytes in length designed to communicate changes in game state between server and client. A message contains information about Actors, Actions, and Conditions of those Actions. These items are known as Message Components.
 
-|Byte Range|Component|Description|Accepted Values|Required|
+|Byte Range|Component|Description|Accepted Values|REQUIRED|
 |---|---|---|---|---|
 |9|Header|A simple flag indicating a GGMP message|0xFF|Yes|
 |8|Client ID|Identifier used for game client sending message|0x00 - 0x0F|Yes|
@@ -36,7 +37,7 @@ An example message looks like the following:
 
 In a hypothetical first person shooter game implementing GGMP, this would be interpreted as follows:
 
-* BEGIN GGMP MESSAGE ID 0x0000010F FROM CLIENT 01
+* BEGIN GGMP MESSAGE ID 0x0000010F FROM CLIENT 0x01
 * Actor 01 (Player 1)
 * Takes Action 0A (Picks up weapon)
 * Under Condition B2 (an AK-47)
@@ -57,7 +58,29 @@ Additionally, this RFC makes the following suggestions about implementations of 
 * Actor 00 SHOULD refer to the game server (or otherwise the keeper of the game state). 
 * GGMP SHOULD be used for game state-related events only. For other game-related networking needs, such as the transfer of game assets, another protocol should be used.
 
-## Message Component Motivations
+## Message Component Details
+
+### Header
+The Header MUST be set to 0xFF
+
+### Client ID
+The Client ID MUST correspond to exactly one (1) connected game client. The protocol specification makes no suggestion as to how this assignment should be implemented. However, a game client SHOULD NOT send GGMP messages until it has been assigned and received a Client ID. 
+
+### Message ID
+**OPTIONAL**
+The Message ID is assigned by the game client. Game clients MUST keep track of their own Message IDs. Message IDs MUST begin at 0x00000000. Message IDs MUST be incremented by one (1) every time a game client sends a Message. The use of Message IDs is OPTIONAL. If Message IDs are not used by an implementation, they MUST be set to 0x00000000 for every Message sent.
+
+### Actor ID, Action ID
+**REQUIRED**
+Actors and Actions are defined by the game's implementation.
+
+### Action Condition 1, Action Condition 2
+**OPTIONAL**
+Action Conditions specify parameters under which Actions are taken. Their use is optional. If a Message does not include an Action Condition, both Conditions MUST be set to 0x00. If an Action requires only one (1) Condition, the Message SHOULD use Condition 1. 
+
+
+
+## Message Component Motivations 
 
 ### Header
 The header allows for a simple way to confirm that a stream of 10 bytes is a valid GGMP Message. Additionally, the header may be extended in the future to allow for differing message types.
